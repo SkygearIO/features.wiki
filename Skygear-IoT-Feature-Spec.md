@@ -71,9 +71,11 @@ A device is online iff the latest `iot_device_status` record is created within X
 
 # PubSub
 
+* `iot-request-status`
+    a channel for the server to globally request status reports from all devices subscribing to it.
+
 * `iot-<SHA256(deviceSecret)>`
     a secure channel for the server to send messages to a device, payload must be an object with atleast 1 key: "action". Some pre-defined actions are:
-    * `iot-request-status`
     * `iot-shutdown`
     * `iot-restart`
 ```
