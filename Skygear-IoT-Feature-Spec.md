@@ -35,7 +35,7 @@ Each device has:
 ## Methods
 
 * `skygearIoT.initialize(platform)` initializes SDK with a provided platform
-* `skygearIoT.registerIoTDevice(user)` register this device with provided user, adds role `iot-device` to user
+* `skygearIoT.registerDevice(user)` register this device with provided user, adds role `iot-device` to user
 * `skygearIoT.log(message, attachment)` log to skygear portal (with optional object attachment)
 * `skygearIoT.reportStatus()` report status to the skygear server
 * `skygearIoT.getDeviceChannelName()` returns pubsub channel for this device
