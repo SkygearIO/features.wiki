@@ -3,41 +3,22 @@
 Each IoT device must provide a `platform` interface object to the SDK:
 ```
 {
-  config: {
-    skygear: {
-      endPoint: '',
-      apiKey: '',
-      iotDeviceSecret: '', // used for verifying that this is a device
-    },
-  },
   action: { // platform specific action, all optional.
     shutdown: async function() {}
     restart: async function() {}
   },
   // return a string that is unique to the hardware
   // could be SoC model + serial number
-  getDeviceString: async function() {}
-  getDeviceStatus: async function() {}
-}
-```
-The `getDeviceStatus` function should return an object:
-```
-{
-  sdkVersion: '',
-  appVersion: '',
-  ip: '' // or null
+  getDeviceSecret: async function() {}
+  getAppVersion: async function() {}
 }
 ```
 
 Each device has:
 
-* a `deviceString` provided by the hardware
+* a `deviceSecret` provided by the hardware
 * a `deviceID` after registration
 * a `loginID` after logging in (like a session ID)
-
-# SDK Configuration
-
-The environment variable `IOT_DEVICE_SECRET` is used to proof that a request comes from a device, this is used to set the device user's role to `iot-device` after registration.
 
 # SDK API
 
@@ -50,16 +31,13 @@ The environment variable `IOT_DEVICE_SECRET` is used to proof that a request com
 
 ## Methods
 
-* `skygearIoT.initialize(platform)` initializes SDK with a provided platform.
+* `skygearIoT.initialize(platform)` initializes SDK with a provided platform
+* `skygearIoT.registerIoTDevice(user)` register this device with provided user, adds role `iot-device` to user
 * `skygearIoT.log(message, attachment)` log to skygear portal (with optional object attachment)
 * `skygearIoT.reportStatus()` report status to the skygear server
 * `skygearIoT.getDeviceChannelName()` returns pubsub channel for this device
 
 # Users and Roles
-
-Each device has a skygear user:
-* username: `deviceString`
-* password: `deviceString`
 
 There are 2 Skygera IoT specific roles:
 * `iot-device` can write to the `iot_*` tables.
@@ -69,6 +47,7 @@ There are 2 Skygera IoT specific roles:
 
 * `iot_device`  (ACL: public no access)
     * _id (skygear user id)
+    * deviceSecret (string)
     * class (string)
     * active (bool, true unless the device has been de-registered)
 
@@ -89,7 +68,7 @@ A device is online iff the latest `iot_device_status` record is created within X
 
 # PubSub
 
-* `iot-<SHA256(deviceString)>`
+* `iot-<SHA256(deviceSecret)>`
     a secure channel for the server to send messages to a device, payload must be an object with atleast 1 key: "action". Some pre-defined actions are:
     * `iot-request-status`
     * `iot-shutdown`
@@ -103,10 +82,13 @@ A device is online iff the latest `iot_device_status` record is created within X
 
 # Lambda
 
+* `iot:add-device-role`
+    adds the role `iot-device` to the request user
+
 * `iot:device-publish` (requires either master key OR `iot-manager` role)
     publish messages to device's secure channels
 
-* `iot:log` (for device)
+* `iot:log`
     logs message to the skygear portal
 
 # JS SDK Changes
