@@ -25,9 +25,12 @@ Each device has:
 `const skygearIoT = require('skygear-iot');`
 
 ## Properties
-* `skygearIoT.platform`
-* `skygearIoT.deviceID` (`iot_device._id` or null)
-* `skygearIoT.loginID` (`iot_device_login._id` or null)
+
+* `skygearIoT.device.platform`
+* `skygearIoT.device.deviceID` (`iot_device._id` or null)
+* `skygearIoT.device.loginID` (`iot_device_login._id` or null)
+
+`skygearIoT.device` is read-only.
 
 ## Methods
 
