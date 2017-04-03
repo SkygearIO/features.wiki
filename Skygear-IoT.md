@@ -9,8 +9,8 @@ Each IoT device must provide a `platform` interface object to the SDK:
   },
   // return a string that is unique to the hardware
   // could be SoC model + serial number
-  getDeviceSecret: string
-  getAppVersion: string
+  deviceSecret: string
+  appVersion: string
 }
 ```
 
