@@ -29,6 +29,7 @@ Each device has:
 * `skygearIoT.device.platform`
 * `skygearIoT.device.deviceID` (`iot_device._id` or null)
 * `skygearIoT.device.loginID` (`iot_device_login._id` or null)
+* `skygearIoT.device.pubsubChannelName`
 
 `skygearIoT.device` is read-only.
 
@@ -38,7 +39,6 @@ Each device has:
 * `skygearIoT.registerDevice(user)` register this device with provided user, adds role `iot-device` to user
 * `skygearIoT.log(message, attachment)` log to skygear portal (with optional object attachment)
 * `skygearIoT.reportStatus()` report status to the skygear server
-* `skygearIoT.getDeviceChannelName()` returns pubsub channel for this device
 
 # Users and Roles
 
