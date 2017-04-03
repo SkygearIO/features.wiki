@@ -9,8 +9,8 @@ Each IoT device must provide a `platform` interface object to the SDK:
   },
   // return a string that is unique to the hardware
   // could be SoC model + serial number
-  getDeviceSecret: async function() {}
-  getAppVersion: async function() {}
+  getDeviceSecret: string
+  getAppVersion: string
 }
 ```
 
@@ -93,5 +93,4 @@ A device is online iff the latest `iot_device_status` record is created within X
 
 # JS SDK Changes
 
-* Add handler/callback for access token renewal (AccessTokenNotAccepted)
 * Add pubsub subscribe once helper function
