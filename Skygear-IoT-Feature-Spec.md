@@ -87,16 +87,16 @@ A device is online iff the latest `iot_device_status` record is created within X
 
 # Lambda
 
-* `iot:add-device-role`
+* `iot:add-device-role()`
     adds the role `iot-device` to the request user
 
-* `iot:report-status`
+* `iot:report-status({deviceID: "", loginID: "", status: "online"})`
     used by devices to report its current status
 
-* `iot:device-publish` (requires either master key OR `iot-manager` role)
+* `iot:device-publish(deviceID, data)` (requires either master key OR `iot-manager` role)
     publish messages to device's secure channels
 
-* `iot:log`
+* `iot:log(message)`
     logs message to the skygear portal
 
 # JS SDK Changes
