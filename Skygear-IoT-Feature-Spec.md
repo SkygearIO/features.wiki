@@ -90,6 +90,9 @@ A device is online iff the latest `iot_device_status` record is created within X
 * `iot:add-device-role`
     adds the role `iot-device` to the request user
 
+* `iot:report-status`
+    used by devices to report its current status
+
 * `iot:device-publish` (requires either master key OR `iot-manager` role)
     publish messages to device's secure channels
 
