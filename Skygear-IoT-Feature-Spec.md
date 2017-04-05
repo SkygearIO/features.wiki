@@ -92,7 +92,7 @@ A device is online iff the latest `iot_device_status` record is created within X
 * `iot:report-status({deviceID: "", loginID: "", status: "online"})`
     used by devices to report its current status
 
-* `iot:device-publish(deviceID, data)` (requires either master key OR `iot-manager` role)
+* `iot:device-publish([deviceID, data])` (requires either master key OR `iot-manager` role)
     publish messages to device's secure channels
 
 * `iot:log(message)`
