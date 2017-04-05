@@ -55,13 +55,13 @@ There are 2 Skygera IoT specific roles:
     * active (bool, true unless the device has been de-registered)
 
 * `iot_device_login` (ACL: public no access)
-    * device_id (FK: `iot_device._id`)
-    * sdk_version (string)
-    * app_version (string)
+    * deviceID (FK: `iot_device._id`)
+    * sdkVersion (string)
+    * appVersion (string)
 
 * `iot_device_status` (ACL: public no access)
-    * device_id (FK: `iot_device._id`)
-    * login_id (FK: `iot_device_login._id`)
+    * deviceID (FK: `iot_device._id`)
+    * loginID (FK: `iot_device_login._id`)
     * status (online, offline)
     * ip (string)
 
