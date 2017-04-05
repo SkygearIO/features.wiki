@@ -29,7 +29,7 @@ Each device has:
 * `skygearIoT.device.platform`
 * `skygearIoT.device.deviceID` (`iot_device._id` or null)
 * `skygearIoT.device.loginID` (`iot_device_login._id` or null)
-* `skygearIoT.device.pubsubChannelName`
+* `skygearIoT.device.pubsubChannel`
 
 `skygearIoT.device` is read-only.
 
