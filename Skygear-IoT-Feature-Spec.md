@@ -43,23 +43,23 @@ Each device has:
 # Users and Roles
 
 There are 2 Skygera IoT specific roles:
-* `iot-device` can write to the `iot_*` tables.
+* `iot-device` can call device-specific lambdas.
 * `iot-manager` can read/write `iot_*` tables and send messages to devices using a lambda.
 
 # Database Schema
 
-* `iot_device`  (ACL: public no access)
+* `iot_device`  (ACL: public = no, iot-manager = rw)
     * _id (skygear user id)
     * deviceSecret (string)
     * class (string)
     * active (bool, true unless the device has been de-registered)
 
-* `iot_device_login` (ACL: public no access)
+* `iot_device_login` (ACL: public = no, iot-manager = rw
     * deviceID (FK: `iot_device._id`)
     * sdkVersion (string)
     * appVersion (string)
 
-* `iot_device_status` (ACL: public no access)
+* `iot_device_status` (ACL: public = no, iot-manager = rw)
     * deviceID (FK: `iot_device._id`)
     * loginID (FK: `iot_device_login._id`)
     * status (online, offline)
