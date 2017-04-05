@@ -49,7 +49,7 @@ There are 2 Skygera IoT specific roles:
 
 * `iot_device`  (ACL: public = no, iot-manager = rw)
     * _id (skygear user id)
-    * deviceSecret (string)
+    * secret (string)
     * class (string)
     * active (bool, true unless the device has been de-registered)
 
