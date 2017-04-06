@@ -22,22 +22,7 @@ Each device has:
 
 # SDK API
 
-`const skygearIoT = require('skygear-iot');`
-
-## Properties
-
-* `skygearIoT.device.platform`
-* `skygearIoT.device.deviceID` (`iot_device._id` or null)
-* `skygearIoT.device.loginID` (`iot_device_login._id` or null)
-* `skygearIoT.device.pubsubChannel`
-
-`skygearIoT.device` is read-only.
-
-## Methods
-
-* `skygearIoT.initialize(platform)` initializes SDK with a provided platform, registers device if not registered, adds role `iot-device` to logged in user.
-* `skygearIoT.log(message, attachment)` log to skygear portal (with optional object attachment)
-* `skygearIoT.reportStatus()` report status to the skygear server
+API Doc: https://doc.esdoc.org/github.com/SkygearIO/iot-SDK-JS/
 
 # Users and Roles
 
@@ -62,6 +47,7 @@ There are 2 Skygera IoT specific roles:
     * deviceID (FK: `iot_device._id`)
     * loginID (FK: `iot_device_login._id`)
     * status (online, offline)
+    * metadata (JSON)
     * ip (string)
 
 ## Determining Device Status
